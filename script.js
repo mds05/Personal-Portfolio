@@ -23,10 +23,41 @@ function type(){
         },1500)
     }
 }
-type();
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    intro.textContent=phrases[0];
+}
+else{
+    type();
+}
 
 const sections=document.querySelectorAll('main > section');
 const navLinks=document.querySelectorAll('nav a');
+const menuToggle=document.getElementById("menu-toggle");
+const menuCurrent=document.getElementById("menu-current");
+function setMenuOpen(open){
+    menuToggle.setAttribute("aria-expanded",String(open));
+}
+menuToggle.addEventListener("click",()=>{
+    setMenuOpen(menuToggle.getAttribute("aria-expanded")!=="true");
+});
+document.addEventListener("click",(event)=>{
+    if(!event.target.closest("nav")) setMenuOpen(false);
+});
+document.addEventListener("keydown",(event)=>{
+    if(event.key==="Escape" && menuToggle.getAttribute("aria-expanded")==="true"){
+        setMenuOpen(false);
+        menuToggle.focus();
+    }
+});
+// The last sections can't always reach the top of the window, so a clicked
+// link stays active until the visitor scrolls or interacts again.
+let clickedId=null;
+let clickSettled=false;
+let settleTimer;
+function waitForSettle(){
+    clearTimeout(settleTimer);
+    settleTimer=setTimeout(()=>{ clickSettled=true; },200);
+}
 function updateActiveSection(){
     let activeId=sections[0].id;
 for(let i=0;i<sections.length;i++){
@@ -35,17 +66,41 @@ for(let i=0;i<sections.length;i++){
         activeId=section.id;
     }
 }
+    const root=document.documentElement;
+    if(window.scrollY>0 && window.scrollY+window.innerHeight>=root.scrollHeight-2){
+        activeId=sections[sections.length-1].id;
+    }
+    if(clickedId){
+        activeId=clickedId;
+    }
  for(let j=0;j<navLinks.length;j++){
                 let link=navLinks[j];
                 if(link.getAttribute("href") === "#"+activeId){
                     link.classList.add("active");
+                    menuCurrent.textContent=link.textContent.trim();
                 }
                 else{
                     link.classList.remove("active");
                 }
             }
 }
-window.addEventListener("scroll",updateActiveSection);
+for(const link of navLinks){
+    link.addEventListener("click",()=>{
+        clickedId=link.getAttribute("href").slice(1);
+        clickSettled=false;
+        waitForSettle();
+        setMenuOpen(false);
+        updateActiveSection();
+    });
+}
+for(const eventName of ["wheel","touchmove","keydown","pointerdown"]){
+    window.addEventListener(eventName,()=>{ clickedId=null; },{passive:true});
+}
+window.addEventListener("scroll",()=>{
+    if(clickSettled) clickedId=null; // this scroll isn't the one the click started
+    else waitForSettle();
+    updateActiveSection();
+});
 window.addEventListener("resize",updateActiveSection);
 updateActiveSection();
 
@@ -72,7 +127,7 @@ async function loadArticles() {
             if (url.protocol !== "https:" || url.hostname !== "dev.to") continue;
             const card = document.createElement("article");
             card.className = "article-card";
-            const heading = document.createElement("h2");
+            const heading = document.createElement("h3");
             const link = document.createElement("a");
             link.href = url.href;
             link.target = "_blank";

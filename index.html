@@ -5,6 +5,16 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="Shahriar's portfolio: Computer Science student interested in software engineering and AI, with projects in Java, Python, SQL and web development.">
         <title>Shahriar's Portfolio</title>
+        <link rel="icon" href="Images/favicon.svg" type="image/svg+xml">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="Shahriar's Portfolio">
+        <meta property="og:description" content="Shahriar's portfolio: Computer Science student interested in software engineering and AI, with projects in Java, Python, SQL and web development.">
+        <meta property="og:url" content="https://mds05.github.io/Personal-Portfolio/">
+        <meta property="og:image" content="https://mds05.github.io/Personal-Portfolio/Images/preview.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Md Shahriar, Computer Science Student, Software Engineering and AI">
+        <meta name="twitter:card" content="summary_large_image">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -13,42 +23,52 @@
     <body>
 
         <nav>
+            <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="nav-links">
+                <span id="menu-icon" aria-hidden="true"></span>
+                <span>Menu</span>
+                <span id="menu-current"></span>
+            </button>
+            <div id="nav-links">
             <a href="#about"> About me</a>
             <a href="#projects">Projects</a>
             <a href="#writing">Writing</a>
             <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
             <a href="#contact">Contact</a>
+            </div>
         </nav>
         <main>
-            <h1><span id ="intro"></span><span  id="cursor"></span></h1>
+            <h1>
+                <span class="visually-hidden">Md Shahriar, Computer Science student</span>
+                <span aria-hidden="true"><span id="intro"></span><span id="cursor">|</span></span>
+            </h1>
             <section id="about">
-                <h1>About me</h1>
+                <h2>About me</h2>
                 <p>I am a second-year BSc Computer Science student at the University of Chester with an interest in software engineering and artificial intelligence. I enjoy building practical software and solving programming problems using Java, Python, SQL and web technologies. I am currently studying Google DeepMind: AI Research Foundations on Google Skills, learning language-model fundamentals and introductory AI concepts. This portfolio showcases my projects, technical skills and learning journey.</p>
             </section>
 
 <section id="projects">
-    <h1>Projects</h1>
+    <h2>Projects</h2>
 
     <div class="project-container">
 
         <section class="project-card" id="project1">
             <span>01</span>
-            <h2>Terminal-Based Banking System</h2>
+            <h3>Terminal-Based Banking System</h3>
             <p>Built a terminal-based Java banking application for account creation, deposits, withdrawals and balance enquiries. This university project developed my understanding of object-oriented programming and application logic.</p>
             <p class="tech">Java · OOP</p>
         </section>
 
         <section class="project-card" id="project2">
             <span>02</span>
-            <h2>Restaurant Database</h2>
+            <h3>Restaurant Database</h3>
             <p>Designed a relational restaurant database using Microsoft SQL Server. Created tables with primary and foreign keys, mapped relationships in a database diagram, applied normalisation and wrote SQL queries to retrieve and manage records.</p>
             <p class="tech">SQL · Database Design</p>
         </section>
 
         <section class="project-card" id="project3">
             <span>03</span>
-            <h2>Airline Application</h2>
+            <h3>Airline Application</h3>
             <p>Developed a multi-screen Python application with a Tkinter interface to manage flights, passengers and bookings. Integrated Matplotlib charts and Pillow images, strengthening my experience with GUI development and Python libraries.</p>
             <p class="tech">Python · Tkinter</p>
         </section>
@@ -56,14 +76,14 @@
     </div>
 </section>
             <section id="writing" aria-labelledby="writing-title">
-                <h1 id="writing-title">Writing</h1>
+                <h2 id="writing-title">Writing</h2>
                 <p>I share what I learn and build on DEV.to.</p>
                 <div id="article-list" class="article-grid"></div>
                 <p id="article-status" role="status">Loading recent articles...</p>
                 <a class="writing-link" href="https://dev.to/mds05" target="_blank" rel="noopener noreferrer">View all articles on DEV.to</a>
             </section>
             <section id="skills">
-                <h1>Skills</h1>
+                <h2>Skills</h2>
                 
                 <p><span>01</span> Programming</p>
                 <p>Java · Python · SQL</p><br>
@@ -76,15 +96,15 @@
                 
             </section>
             <section id="experience">
-                <h1>Experience</h1>
+                <h2>Experience</h2>
                 <h3>Crew Member</h3>
-                <span>Five Guys Part-time</span>
+                <span>Five Guys · Part-time</span><br>
                 <span>October 2025 - present</span>
                 <p>Working in a fast-paced team environment, preparing orders, maintaining food safety and hygiene standards, and supporting daily restaurant operations. Developing communication, teamwork, time management, and the ability to work under pressure.</p>
                 <p>Teamwork · Communication · Problem-solving</p><br>
             </section>
             <section id="contact">
-                <h1>Contact</h1>
+                <h2>Contact</h2>
                  <div class="contact-container">
 
 
